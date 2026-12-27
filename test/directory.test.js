@@ -70,7 +70,7 @@ test('returns a fallback action plan when no route matches', () => {
   assert.match(plan.firstStep, /Start with the organisation/i);
   assert.ok(plan.evidenceToGather.includes('complaint reference'));
   assert.match(plan.escalationPath, /sector filter/i);
-  assert.equal(plan.officialUrl, 'https://www.gov.uk/complain');
+  assert.equal(plan.officialUrl, 'https://www.gov.uk/consumer-protection-rights');
 });
 
 test('saves and loads action plans from localStorage-safe JSON', () => {

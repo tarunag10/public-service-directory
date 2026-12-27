@@ -1,5 +1,17 @@
-// <app>/src/theme.js
-import { THEME_STORAGE_KEY, resolveInitialTheme, nextTheme } from '../../shared/theme/index.mjs';
+// Theme helpers. Kept self-contained so a clean clone (no sibling `shared/` tree)
+// can import this module directly.
+export const THEME_STORAGE_KEY = 'open-access-uk:theme';
+
+const VALID = new Set(['light', 'dark']);
+
+export function resolveInitialTheme({ stored, prefersDark } = {}) {
+  if (VALID.has(stored)) return stored;
+  return prefersDark ? 'dark' : 'light';
+}
+
+export function nextTheme(current) {
+  return current === 'dark' ? 'light' : 'dark';
+}
 
 function readStored() {
   try {
@@ -26,7 +38,7 @@ function apply(theme, toggle) {
 }
 
 export function initTheme(toggleSelector = '#theme-toggle') {
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ?? false;
   const toggle = document.querySelector(toggleSelector);
   let theme = resolveInitialTheme({ stored: readStored(), prefersDark });
   apply(theme, toggle);

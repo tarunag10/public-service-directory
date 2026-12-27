@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -28,3 +29,6 @@ jobs:
 
       - name: Build and verify static bundle
         run: npm run build
+
+      - name: Run deterministic evals
+        run: npm run eval
