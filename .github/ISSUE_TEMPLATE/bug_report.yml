@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in the directory, action plan, or accessibility is wrong
+title: ""
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please don't include personal account, health, or case details.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the search text or selector URL, and the browser/assistive tech you used.
+      placeholder: |
+        1. Open ...
+        2. Search "council housing repair"
+        3. Select sector ...
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Directory route or guidance card (if relevant)
+      placeholder: Housing Ombudsman
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Search or filtering
+        - Action plan / readiness report / checklist
+        - Saved plans or copy/download
+        - Accessibility (keyboard, screen reader, contrast)
+        - Route data or URL
+        - Layout / mobile
+        - Build, tests or evals
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Keyboard-only navigation (Tab / Shift+Tab / Enter) works as expected
+        - label: I checked the list of known gaps in ACCESSIBILITY.md

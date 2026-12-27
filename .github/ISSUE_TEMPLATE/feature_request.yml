@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement to the directory or its accessibility
+title: ""
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the complaint journey or task that is harder than it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Plain-English description of the behaviour you would like.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Search or filtering
+        - New directory route or guidance source
+        - Action plan / readiness report / checklist
+        - Saved plans or copy/download
+        - Accessibility
+        - Print view
+        - Tests, evals or docs
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL (for route or guidance additions)
+      placeholder: https://www.gov.uk/...
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can stay no-backend and local to the browser
+        - label: No new framework or heavy dependency is required
