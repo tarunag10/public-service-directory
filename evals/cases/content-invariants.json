@@ -1,0 +1,50 @@
+{
+  "$comment": "Deterministic content invariants for the public service directory. Every check runs offline against src/directory.js; no network, no LLM calls.",
+  "disclaimer": "not legal advice",
+  "minimumRoutes": 15,
+  "routes": {
+    "Council complaints": { "sector": "Local government", "url": "https://www.gov.uk/complain-about-your-council" },
+    "Local Government and Social Care Ombudsman": { "sector": "Local government and social care", "url": "https://www.lgo.org.uk/" },
+    "Financial Ombudsman Service": { "sector": "Financial services", "url": "https://www.financial-ombudsman.org.uk/" },
+    "Rail Ombudsman": { "sector": "Transport", "url": "https://www.railombudsman.org/en" },
+    "Ofgem energy complaints": { "sector": "Energy", "url": "https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/complain-about-your-energy-supplier-or-network-operator" },
+    "Ofcom complaints": { "sector": "Communications", "url": "https://www.ofcom.org.uk/make-a-complaint/" },
+    "Information Commissioner's Office": { "sector": "Data protection", "url": "https://ico.org.uk/make-a-complaint/" },
+    "Care Quality Commission": { "sector": "Health and care", "url": "https://www.cqc.org.uk/give-feedback-on-care" },
+    "University complaints and OIA": { "sector": "Education", "url": "https://www.oiahe.org.uk/students/how-to-complain-to-us/" },
+    "Housing Ombudsman": { "sector": "Housing", "url": "https://www.housing-ombudsman.org.uk/residents/bring-your-complaint-to-the-housing-ombudsman/" },
+    "Consumer complaints": { "sector": "Consumer", "url": "https://www.citizensadvice.org.uk/consumer/get-more-help/if-you-need-more-help-about-a-consumer-issue/" },
+    "Energy Ombudsman": { "sector": "Energy", "url": "https://www.energyombudsman.org/" },
+    "Legal Ombudsman": { "sector": "Legal services", "url": "https://www.legalombudsman.org.uk/how-to-complain/" },
+    "The Pensions Ombudsman": { "sector": "Pensions", "url": "https://www.pensions-ombudsman.org.uk/individuals-landing-page" },
+    "Parliamentary and Health Service Ombudsman": { "sector": "Public services", "url": "https://www.ombudsman.org.uk/making-complaint/making-complaint-about-uk-government-service" }
+  },
+  "queries": [
+    { "query": "bank fraud refund", "expect": "Financial Ombudsman Service" },
+    { "query": "rail delay ticket", "expect": "Rail Ombudsman" },
+    { "query": "university degree appeal", "expect": "University complaints and OIA" },
+    { "query": "housing damp repair", "expect": "Housing Ombudsman" },
+    { "query": "subject access request", "expect": "Information Commissioner's Office" },
+    { "query": "energy ombudsman", "expect": "Energy Ombudsman" },
+    { "query": "solicitor legal fees", "expect": "Legal Ombudsman" },
+    { "query": "pension transfer", "expect": "The Pensions Ombudsman" },
+    { "query": "nhs complaint", "expect": "Parliamentary and Health Service Ombudsman" },
+    { "query": "broadband speed", "expect": "Ofcom complaints" },
+    { "query": "care home", "expect": "Care Quality Commission" },
+    { "query": "consumer refund", "expect": "Consumer complaints" }
+  ],
+  "search": [
+    { "query": "commissioners office", "expect": "Information Commissioner's Office" },
+    { "query": "8 weeks", "expect": "Financial Ombudsman Service", "note": "matches currentNote body text as well as keywords" },
+    { "query": "anti-social behaviour", "expect": "Housing Ombudsman" },
+    { "query": "  HOUSING  ", "sector": "Housing", "expect": "Housing Ombudsman" }
+  ],
+  "guidance": {
+    "minCount": 4,
+    "requireHttps": true
+  },
+  "fallback": {
+    "query": "zzzz something unusual",
+    "expectedUrl": "https://www.gov.uk/consumer-protection-rights"
+  }
+}

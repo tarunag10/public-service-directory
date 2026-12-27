@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
+  "description": "Open Access UK: escalation routes and public-service support directory for UK civic, regulated-service, and consumer complaint pathways.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
-    "build": "node scripts/build-static.mjs && node scripts/check-static.mjs"
+    "build": "node scripts/build-static.mjs && node scripts/check-static.mjs",
+    "eval": "node evals/run-content-invariants.mjs",
+    "check": "npm test && npm run build && npm run eval"
   },
-  "license": "MIT",
   "devDependencies": {
     "jsdom": "^29.1.1"
   }
