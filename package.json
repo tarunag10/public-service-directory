@@ -15,6 +15,6 @@
     "check": "npm test && npm run build && npm run eval"
   },
   "devDependencies": {
-    "jsdom": "^29.1.1"
+    "jsdom": "^31.3.0"
   }
 }
