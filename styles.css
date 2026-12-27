@@ -904,3 +904,174 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Directory hardening: mobile header, browse chips, status, print ===== */
+.theme-toggle {
+  min-height: 44px;
+}
+
+.results-col {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.results-heading {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.result-count {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.panel-heading {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-2);
+}
+
+.hint {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.copy-fallback {
+  position: fixed;
+  top: -1000px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The suite-skin mobile grid rule is declared before the shared component
+   styles; restate it last so the desktop flex layout cannot override it. */
+@media (max-width: 880px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 10px 0;
+  }
+
+  .brand {
+    min-width: 0;
+    margin-right: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-header nav {
+    grid-column: 1 / -1;
+    gap: 4px 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-toggle {
+    grid-column: 2;
+  }
+
+  .theme-toggle {
+    grid-column: 3;
+  }
+
+  #theme-toggle {
+    grid-column: 3;
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    overflow: visible;
+    white-space: normal;
+    font-size: 0.86rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .hero,
+  .gtm-strip,
+  .use-cases,
+  .panel,
+  .nav-toggle,
+  .theme-toggle,
+  .result-count,
+  .chip-row,
+  .toast,
+  #saved-plans,
+  .action-plan button {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 12pt;
+  }
+
+  #tool.grid {
+    display: block;
+    padding: 0;
+  }
+
+  #results.cards {
+    display: block;
+  }
+
+  .card,
+  .panel {
+    margin-bottom: 12px;
+    border: 1px solid #999999;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .action-plan textarea {
+    min-height: 0;
+    height: auto;
+    field-sizing: content;
+    border: 1px solid #999999;
+  }
+}

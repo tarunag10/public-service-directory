@@ -1,10 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Public Service Directory</title>
+  <title>Public Service Directory — Open Access UK</title>
+  <meta name="description" content="Find UK public-service, ombudsman and regulator complaint routes, prepare evidence, and build a local escalation action plan. No account, no tracking.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="canonical" href="https://public-service-directory.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Public Service Directory — Open Access UK">
+  <meta property="og:description" content="Escalation routes for UK public services, ombudsmen and regulators, with a local action plan and readiness report.">
+  <meta property="og:url" content="https://public-service-directory.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1a17'/%3E%3Cpath d='M8 9h16v3H8zM8 15h10v3H8zM8 21h13v3H8z' fill='%23e8997a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Public Service Directory",
+    "description": "Escalation routes and public-service support directory for UK civic, regulated-service, and consumer complaint pathways.",
+    "url": "https://public-service-directory.vercel.app/",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "inLanguage": "en-GB",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+    "publisher": { "@type": "Organization", "name": "Open Access UK", "url": "https://github.com/tarunag10/public-service-directory" }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#tool">Skip to content</a>
@@ -23,11 +47,11 @@
         <p>Find where UK public-service and consumer complaints can go next after the first complaint route has been tried.</p>
         <div class="hero-actions">
           <a class="button" href="#tool">Build an action plan</a>
-          <a class="button secondary" href="https://github.com/tarunag10/public-service-directory">View GitHub</a>
+          <a class="button secondary" href="https://github.com/tarunag10/public-service-directory" rel="noopener noreferrer">View GitHub</a>
         </div>
       </div>
-      <div class="product-panel" aria-label="Escalation map product preview">
-        <div class="mini-window">
+      <div class="product-panel" role="img" aria-label="Escalation map product preview: council housing repair leads from a council complaint to the Housing Ombudsman, with a readiness report ready.">
+        <div class="mini-window" aria-hidden="true">
           <span>Council housing repair</span>
           <strong>Council complaint → Housing Ombudsman</strong>
           <i></i><i></i><i></i>
@@ -48,7 +72,37 @@
         <article class="card"><h3>Local records</h3><p>Save plans in browser storage and clear them whenever you choose.</p></article>
       </div>
     </section>
-    <section id="tool" class="grid"><div class="panel"><label for="query">Issue, evidence, or keyword</label><input id="query" value="council housing repair" aria-controls="results"><label for="sector">Sector</label><select id="sector" aria-controls="results"></select><button id="reset" type="button">Clear filters</button><div id="saved-plans" class="saved-list" aria-live="polite"></div></div><div id="results" class="cards" aria-live="polite"></div></section><section id="guidance" class="footer-band"><h2>Before escalating</h2><p>Most ombudsman routes expect you to complete the organisation's own complaint process first. Keep a short timeline, the final response or deadlock letter where available, and copies of evidence before using the official route.</p><h2>Current public guidance</h2><div id="current-guidance" class="cards" aria-label="Current public guidance sources"></div></section>
+    <section id="tool" class="grid" tabindex="-1" aria-labelledby="tool-heading">
+      <div class="panel">
+        <h2 id="tool-heading" class="panel-heading">Build an action plan</h2>
+        <label for="query">Issue, evidence, or keyword</label>
+        <input id="query" type="search" name="q" value="council housing repair" autocomplete="off" aria-controls="results" aria-describedby="query-hint">
+        <p id="query-hint" class="hint">Try everyday wording such as council housing repair, bank fraud, rail delay repay, pension, or data protection.</p>
+        <label for="sector">Sector</label>
+        <select id="sector" name="sector" aria-controls="results"></select>
+        <div id="sector-chips" class="chip-row" role="group" aria-label="Browse by sector"></div>
+        <button id="reset" type="button">Clear filters</button>
+        <div id="saved-plans" class="saved-list" aria-live="polite"></div>
+      </div>
+      <div class="results-col">
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+        <div id="results" class="cards"></div>
+        <p id="copy-status" class="toast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <noscript><p class="footer-band">Search and filtering need JavaScript. The guidance below still works without it.</p></noscript>
+    <section id="guidance" class="footer-band">
+      <h2>Before escalating</h2>
+      <p>Most ombudsman routes expect you to complete the organisation's own complaint process first. Keep a short timeline, the final response or deadlock letter where available, and copies of evidence before using the official route.</p>
+      <p>This directory gives public-service information and preparation support, not legal advice. Check deadlines, local rules, and scheme rules before submitting.</p>
+      <h2 id="guidance-heading">Current public guidance</h2>
+      <div id="current-guidance" class="cards" role="region" aria-labelledby="guidance-heading"></div>
+    </section>
+    <section id="contribute" class="footer-band">
+      <h2>Contribute</h2>
+      <p>Add a tested route with an official source, fix plain-English copy, or improve keyboard and screen-reader support.</p>
+      <p><a href="https://github.com/tarunag10/public-service-directory/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contributing guide</a> · <a href="https://github.com/tarunag10/public-service-directory/issues" rel="noopener noreferrer">Open a good first issue</a></p>
+    </section>
   </main>
   <footer class="site-footer">
     <nav aria-label="Footer">
